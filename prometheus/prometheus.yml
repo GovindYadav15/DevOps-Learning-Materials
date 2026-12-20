@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 15s # time interval to fetch metrics
+
+scrape_configs:
+  - job_name: 'node-metrics-server-1'
+    static_configs:
+      - targets: ['node-exporter:9100'] # Docker maps the container name to its IP

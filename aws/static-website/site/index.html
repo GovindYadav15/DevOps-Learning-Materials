@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevOps Atlas — Roles, Responsibilities &amp; Roadmap</title>
+  <meta name="description" content="A comprehensive single-file guide to DevOps culture, lifecycle stages, engineering roles, responsibilities, and a practical learning roadmap." />
+  <style>
+    :root {
+      --bg: #080d1a;
+      --bg-grid: rgba(148, 163, 184, 0.06);
+      --header-bg: rgba(8, 13, 26, 0.84);
+      --surface: #0f172a;
+      --surface-elevated: #141f38;
+      --surface-soft: #1a2847;
+      --terminal-bg: #050914;
+      --text: #e2e8f0;
+      --text-strong: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1e2d4a;
+      --border-strong: #2d426b;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.13);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.13);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.13);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.13);
+      --shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.75);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f8fc;
+      --bg-grid: rgba(15, 23, 42, 0.045);
+      --header-bg: rgba(245, 248, 252, 0.88);
+      --surface: #ffffff;
+      --surface-elevated: #f8fafc;
+      --surface-soft: #eef2f8;
+      --terminal-bg: #0f172a;
+      --text: #1e293b;
+      --text-strong: #0f172a;
+      --muted: #475569;
+      --border: #dbe3ee;
+      --border-strong: #bfd0e4;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.1);
+      --amber: #b45309;
+      --amber-soft: rgba(217, 119, 6, 0.11);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.09);
+      --violet: #6d28d9;
+      --violet-soft: rgba(109, 40, 217, 0.1);
+      --shadow: 0 18px 42px -24px rgba(15, 23, 42, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(900px 480px at 12% -6%, rgba(56, 189, 248, 0.14), transparent 65%),
+        radial-gradient(760px 420px at 90% 4%, rgba(129, 140, 248, 0.12), transparent 62%),
+        linear-gradient(var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+      background-size: auto, auto, 42px 42px, 42px 42px;
+      color: var(--text);
+      line-height: 1.62;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-strong);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px -6px rgba(56, 189, 248, 0.6);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+    }
+
+    nav a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.3rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      box-shadow: 0 10px 24px -12px rgba(56, 189, 248, 0.75);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.93;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-strong);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+    }
+
+    /* Typography helpers */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      margin-bottom: 1rem;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.2);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.88); }
+    }
+
+    .gradient-text {
+      background: linear-gradient(125deg, var(--accent), var(--accent-2) 60%, var(--emerald));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    section {
+      padding: 4rem 0;
+    }
+
+    .section-head {
+      max-width: 700px;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      color: var(--text-strong);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.25rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.98fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.4vw, 3.45rem);
+      line-height: 1.1;
+      letter-spacing: -0.032em;
+      color: var(--text-strong);
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-copy {
+      font-size: 1.06rem;
+      color: var(--muted);
+      max-width: 550px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-meta strong {
+      color: var(--text-strong);
+      font-family: var(--mono);
+    }
+
+    /* Terminal pipeline card */
+    .terminal {
+      background: var(--terminal-bg);
+      border: 1px solid #233354;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      color: #e2e8f0;
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 1rem;
+      background: rgba(15, 23, 42, 0.92);
+      border-bottom: 1px solid #1e2d4a;
+      gap: 0.5rem;
+    }
+
+    .win-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .win-dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .win-dots i:nth-child(1) { background: #fb7185; }
+    .win-dots i:nth-child(2) { background: #fbbf24; }
+    .win-dots i:nth-child(3) { background: #34d399; }
+
+    .terminal-title {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+
+    .run-btn {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+
+    .run-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
+    }
+
+    .pipeline-track {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.4rem;
+      padding: 0.95rem 1rem 0.85rem;
+      border-bottom: 1px solid #162238;
+      background: rgba(10, 16, 30, 0.65);
+    }
+
+    .pipe-node {
+      text-align: center;
+      padding: 0.42rem 0.2rem;
+      border-radius: 8px;
+      border: 1px solid #1e2d4a;
+      background: #0c1427;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: #94a3b8;
+      transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .pipe-node .step-dot {
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin: 0 auto 0.3rem;
+      background: #334155;
+    }
+
+    .pipe-node.running {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      color: #e0f2fe;
+    }
+
+    .pipe-node.running .step-dot {
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+
+    .pipe-node.done {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: rgba(52, 211, 153, 0.11);
+      color: #a7f3d0;
+    }
+
+    .pipe-node.done .step-dot {
+      background: #34d399;
+    }
+
+    .terminal-log {
+      padding: 1rem 1.1rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.65;
+      min-height: 220px;
+      max-height: 260px;
+      overflow-y: auto;
+      color: #cbd5e1;
+    }
+
+    .log-line {
+      margin-bottom: 0.25rem;
+      word-break: break-word;
+    }
+
+    .log-prompt { color: #38bdf8; }
+    .log-ok { color: #34d399; }
+    .log-warn { color: #fbbf24; }
+    .log-dim { color: #64748b; }
+
+    /* Pillars (CALMS) */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .pillar-letter {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.85rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pillar-card h3 {
+      font-size: 1rem;
+      color: var(--text-strong);
+      margin-bottom: 0.35rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Lifecycle Explorer */
+    .lifecycle-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stage-btn {
+      padding: 0.65rem 0.45rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      transition: all 0.18s ease;
+    }
+
+    .stage-btn .stage-num {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      opacity: 0.78;
+    }
+
+    .stage-btn .stage-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .stage-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-strong);
+    }
+
+    .stage-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.16));
+      border-color: var(--accent);
+      color: var(--text-strong);
+    }
+
+    .stage-detail {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .stage-detail h3 {
+      font-size: 1.35rem;
+      color: var(--text-strong);
+      margin-bottom: 0.45rem;
+    }
+
+    .stage-detail .stage-desc {
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 1.35rem;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .check-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .detail-box {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .detail-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .chip {
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-strong);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-strong);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Roles Grid */
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .role-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .role-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+
+    .role-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-cyan { background: var(--accent-soft); color: var(--accent); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); }
+    .badge-violet { background: var(--violet-soft); color: var(--violet); }
+
+    .role-card h3 {
+      font-size: 1.16rem;
+      color: var(--text-strong);
+      line-height: 1.3;
+    }
+
+    .role-card .role-summary {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .role-card ul {
+      list-style: none;
+      display: grid;
+      gap: 0.42rem;
+      font-size: 0.88rem;
+    }
+
+    .role-card li {
+      padding-left: 1.1rem;
+      position: relative;
+      color: var(--text);
+    }
+
+    .role-card li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .role-footer {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    /* Responsibilities Breakdown */
+    .resp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .resp-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+    }
+
+    .resp-card h3 {
+      font-size: 1rem;
+      color: var(--text-strong);
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .resp-card ul {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    .resp-card li strong {
+      color: var(--text-strong);
+      font-weight: 600;
+    }
+
+    /* Roadmap Progress & Timeline */
+    .roadmap-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-info {
+      flex: 1 1 300px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .progress-head strong {
+      color: var(--text-strong);
+    }
+
+    .progress-head span {
+      font-family: var(--mono);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--emerald));
+      transition: width 0.3s ease;
+    }
+
+    .roadmap-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.55rem;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 1.25rem;
+      padding-left: 2.3rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent-2), var(--emerald));
+      opacity: 0.45;
+    }
+
+    .phase-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .phase-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .phase-marker {
+      position: absolute;
+      left: -2.3rem;
+      top: 1.5rem;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phase-card.phase-complete .phase-marker {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #052e16;
+    }
+
+    .phase-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .phase-title-group h3 {
+      font-size: 1.18rem;
+      color: var(--text-strong);
+      margin-bottom: 0.2rem;
+    }
+
+    .phase-title-group p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .phase-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .phase-count {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+    }
+
+    .topic-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.75rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .topic-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .topic-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 0.18rem;
+      accent-color: var(--emerald);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .topic-item strong {
+      display: block;
+      font-size: 0.91rem;
+      color: var(--text-strong);
+      margin-bottom: 0.12rem;
+    }
+
+    .topic-item span {
+      display: block;
+      font-size: 0.81rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .topic-item.is-done {
+      border-color: rgba(52, 211, 153, 0.42);
+      background: var(--emerald-soft);
+    }
+
+    .topic-item.is-done strong {
+      text-decoration: line-through;
+      opacity: 0.82;
+    }
+
+    .project-hint {
+      margin-top: 0.95rem;
+      padding: 0.68rem 0.9rem;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border-left: 3px solid var(--accent-2);
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .project-hint strong {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-right: 0.35rem;
+    }
+
+    /* Toolchain Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    th, td {
+      padding: 0.95rem 1.15rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    th {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: var(--surface-elevated);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td.cat-cell {
+      font-weight: 600;
+      color: var(--text-strong);
+      white-space: nowrap;
+    }
+
+    td code {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 0.14rem 0.42rem;
+      border-radius: 5px;
+      color: var(--text-strong);
+      display: inline-block;
+      margin: 0.12rem 0.18rem 0.12rem 0;
+    }
+
+    /* Principles Callout Strip */
+    .habits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .habit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem;
+    }
+
+    .habit-card h3 {
+      font-size: 0.96rem;
+      color: var(--text-strong);
+      margin-bottom: 0.3rem;
+    }
+
+    .habit-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 2.5rem;
+      padding: 2rem 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-inner a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pillars-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .stage-tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .roles-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .habits-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 780px) {
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      nav {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem 1.25rem;
+        gap: 0.8rem;
+        display: none;
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .stage-detail,
+      .resp-grid,
+      .topics-grid,
+      .roles-grid,
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pipeline-track {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .hero {
+        padding-top: 3rem;
+      }
+
+      section {
+        padding: 3rem 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .stage-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .habits-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline {
+        padding-left: 1.9rem;
+      }
+
+      .phase-marker {
+        left: -1.9rem;
+        width: 22px;
+        height: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>DevOps Atlas</span>
+      </a>
+
+      <nav id="nav-menu" aria-label="Primary navigation">
+        <a href="#overview">Overview</a>
+        <a href="#lifecycle">Lifecycle</a>
+        <a href="#roles">Roles</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#toolchain">Toolchain</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to light mode" title="Toggle theme">
+          <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        </button>
+        <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Engineering &amp; Operations Guide
+          </div>
+          <h1>Modern <span class="gradient-text">DevOps</span>, Roles &amp; Career Roadmap</h1>
+          <p class="hero-copy">
+            DevOps unites software development and IT operations through automation, shared ownership, and continuous feedback—helping teams deliver reliable systems faster and recover calmly when things break.
+          </p>
+          <div class="hero-actions">
+            <a href="#roadmap" class="btn btn-primary">Explore Roadmap</a>
+            <a href="#roles" class="btn btn-secondary">Roles &amp; Responsibilities</a>
+          </div>
+          <div class="hero-meta">
+            <span><strong>8</strong> Lifecycle stages</span>
+            <span><strong>6</strong> Core roles mapped</span>
+            <span><strong>6</strong> Interactive roadmap phases</span>
+          </div>
+        </div>
+
+        <aside class="terminal" aria-label="Interactive CI/CD pipeline simulator">
+          <div class="terminal-bar">
+            <div class="win-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="terminal-title">deploy-pipeline.yml</span>
+            <button id="run-pipeline" class="run-btn" type="button">▶ Run Pipeline</button>
+          </div>
+          <div class="pipeline-track" id="pipeline-track">
+            <div class="pipe-node" data-step="0"><span class="step-dot"></span>Plan</div>
+            <div class="pipe-node" data-step="1"><span class="step-dot"></span>Build</div>
+            <div class="pipe-node" data-step="2"><span class="step-dot"></span>Test</div>
+            <div class="pipe-node" data-step="3"><span class="step-dot"></span>Scan</div>
+            <div class="pipe-node" data-step="4"><span class="step-dot"></span>Deploy</div>
+            <div class="pipe-node" data-step="5"><span class="step-dot"></span>Monitor</div>
+          </div>
+          <div class="terminal-log" id="terminal-log" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Overview: CALMS -->
+    <section id="overview">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Foundation</div>
+          <h2>More than tools: the CALMS pillars</h2>
+          <p>Tools accelerate delivery, but DevOps works best when teams align around culture, automation, lean flow, measurement, and shared context.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-letter">C</div>
+            <h3>Culture</h3>
+            <p>Break down silos between devs, ops, and security with shared accountability and blameless postmortems.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-letter">A</div>
+            <h3>Automation</h3>
+            <p>Replace manual, error-prone tasks with repeatable pipelines, tests, and infrastructure as code.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-letter">L</div>
+            <h3>Lean</h3>
+            <p>Ship small, frequent batches to reduce risk, shorten feedback loops, and remove bottlenecks.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-letter">M</div>
+            <h3>Measurement</h3>
+            <p>Track delivery speed, failure rates, latency, and uptime to make decisions grounded in data.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-letter">S</div>
+            <h3>Sharing</h3>
+            <p>Document runbooks, architecture decisions, and incident lessons so the whole team improves together.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Lifecycle Explorer -->
+    <section id="lifecycle">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Continuous Loop</div>
+          <h2>The DevOps Lifecycle</h2>
+          <p>Select any stage to inspect its main goal, day-to-day engineering practices, representative tooling, and the metrics teams commonly track.</p>
+        </div>
+
+        <div class="lifecycle-shell">
+          <div class="stage-tabs" role="tablist" aria-label="DevOps lifecycle stages" id="stage-tabs"></div>
+          <div class="stage-detail" role="tabpanel" id="stage-panel">
+            <div>
+              <h3 id="stage-title">Plan</h3>
+              <p class="stage-desc" id="stage-desc"></p>
+              <ul class="check-list" id="stage-practices"></ul>
+            </div>
+            <div class="detail-box">
+              <div>
+                <div class="detail-label">Common Tooling</div>
+                <div class="chip-row" id="stage-tools"></div>
+              </div>
+              <div>
+                <div class="detail-label">Key Signals / Outputs</div>
+                <div class="chip-row" id="stage-metrics"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roles & Responsibilities -->
+    <section id="roles">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Team Topology</div>
+          <h2>DevOps Roles &amp; Responsibilities</h2>
+          <p>Titles overlap heavily across organizations—smaller teams often combine several hats in one role, while larger companies split them into dedicated specialties.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter DevOps roles">
+          <button class="filter-btn active" type="button" data-role-filter="all">All Roles</button>
+          <button class="filter-btn" type="button" data-role-filter="core">Core DevOps &amp; Release</button>
+          <button class="filter-btn" type="button" data-role-filter="platform">Cloud &amp; Platform</button>
+          <button class="filter-btn" type="button" data-role-filter="reliability">Reliability (SRE)</button>
+          <button class="filter-btn" type="button" data-role-filter="security">Security</button>
+        </div>
+
+        <div class="roles-grid" id="roles-grid">
+          <article class="role-card" data-role-cat="core">
+            <div class="role-top">
+              <span class="badge badge-cyan">Core</span>
+            </div>
+            <h3>DevOps Engineer</h3>
+            <p class="role-summary">Connects application delivery and production operations by automating build, test, deployment, and infrastructure workflows.</p>
+            <ul>
+              <li>Design and maintain CI/CD pipelines across dev, staging, and prod.</li>
+              <li>Containerize apps and automate environment provisioning.</li>
+              <li>Collaborate with developers to troubleshoot builds, configs, and rollouts.</li>
+              <li>Improve backup routines, rollback safety, and deployment speed.</li>
+            </ul>
+            <div class="role-footer">Linux • Docker • CI/CD • IaC • Monitoring</div>
+          </article>
+
+          <article class="role-card" data-role-cat="reliability">
+            <div class="role-top">
+              <span class="badge badge-emerald">Reliability</span>
+            </div>
+            <h3>Site Reliability Engineer (SRE)</h3>
+            <p class="role-summary">Applies software engineering principles to operations, keeping services reliable, scalable, and maintainable under load.</p>
+            <ul>
+              <li>Define SLIs, SLOs, and error budgets with product stakeholders.</li>
+              <li>Build observability stacks, actionable alerts, and capacity plans.</li>
+              <li>Lead incident response, on-call rotations, and blameless postmortems.</li>
+              <li>Eliminate repetitive operational toil through custom tooling.</li>
+            </ul>
+            <div class="role-footer">Prometheus • Grafana • OpenTelemetry • Go/Python</div>
+          </article>
+
+          <article class="role-card" data-role-cat="platform">
+            <div class="role-top">
+              <span class="badge badge-violet">Platform</span>
+            </div>
+            <h3>Platform Engineer</h3>
+            <p class="role-summary">Builds internal developer platforms (IDPs) and self-service "golden paths" so product teams deploy safely with less friction.</p>
+            <ul>
+              <li>Standardize reusable CI/CD templates, Helm charts, and service catalogs.</li>
+              <li>Provision self-service databases, previews, and observability defaults.</li>
+              <li>Reduce cognitive load around Kubernetes, networking, and compliance.</li>
+              <li>Measure developer experience and adoption of internal tooling.</li>
+            </ul>
+            <div class="role-footer">Kubernetes • Argo CD • Terraform • Backstage</div>
+          </article>
+
+          <article class="role-card" data-role-cat="platform">
+            <div class="role-top">
+              <span class="badge badge-cyan">Cloud</span>
+            </div>
+            <h3>Cloud Infrastructure Engineer</h3>
+            <p class="role-summary">Architects and operates foundational cloud networks, identity models, compute clusters, storage, and disaster recovery.</p>
+            <ul>
+              <li>Design VPC topologies, subnets, VPNs, load balancers, and DNS routing.</li>
+              <li>Manage multi-account guardrails, IAM policies, and private connectivity.</li>
+              <li>Automate infrastructure changes via version-controlled IaC modules.</li>
+              <li>Right-size workloads and track cloud spend (FinOps).</li>
+            </ul>
+            <div class="role-footer">AWS / Azure / GCP • Terraform • Ansible • Networking</div>
+          </article>
+
+          <article class="role-card" data-role-cat="security">
+            <div class="role-top">
+              <span class="badge badge-rose">Security</span>
+            </div>
+            <h3>DevSecOps Engineer</h3>
+            <p class="role-summary">Embeds security checks directly into the software delivery lifecycle instead of treating security as a late manual gate.</p>
+            <ul>
+              <li>Integrate SAST, DAST, SCA, and container image scanning into pipelines.</li>
+              <li>Enforce secret management, key rotation, and zero-trust access controls.</li>
+              <li>Harden Linux hosts, containers, registries, and cluster RBAC rules.</li>
+              <li>Support audit readiness, compliance baselines, and vulnerability triage.</li>
+            </ul>
+            <div class="role-footer">Trivy • Vault • IAM • Policy-as-Code • SBOM</div>
+          </article>
+
+          <article class="role-card" data-role-cat="core">
+            <div class="role-top">
+              <span class="badge badge-amber">Release</span>
+            </div>
+            <h3>Build &amp; Release Engineer</h3>
+            <p class="role-summary">Owns deterministic builds, dependency graphs, versioning strategies, artifact integrity, and controlled rollout coordination.</p>
+            <ul>
+              <li>Optimize compile times, caching layers, and reproducible artifact builds.</li>
+              <li>Manage semantic versioning, changelogs, and release branch strategies.</li>
+              <li>Coordinate canary, blue-green, and feature-flagged production releases.</li>
+              <li>Verify rollback procedures and artifact signing before promotion.</li>
+            </ul>
+            <div class="role-footer">Git • GitHub Actions • GitLab CI • Registries</div>
+          </article>
+        </div>
+
+        <div class="resp-grid" aria-label="Responsibility cadence breakdown">
+          <div class="resp-card">
+            <h3>Day-to-Day Operations</h3>
+            <ul>
+              <li><strong>Pipeline health:</strong> Fix flaky builds, slow tests, and blocked deployments.</li>
+              <li><strong>System hygiene:</strong> Patch OS packages, rotate certs, monitor disk and memory.</li>
+              <li><strong>Alert tuning:</strong> Reduce noisy alerts so pages mean real user impact.</li>
+            </ul>
+          </div>
+          <div class="resp-card">
+            <h3>Architecture &amp; Automation</h3>
+            <ul>
+              <li><strong>Repeatable infra:</strong> Version everything from firewalls to dashboards in Git.</li>
+              <li><strong>Resilience:</strong> Test backups, failover paths, and rollback steps regularly.</li>
+              <li><strong>Cost &amp; scale:</strong> Set autoscaling limits and prune idle cloud resources.</li>
+            </ul>
+          </div>
+          <div class="resp-card">
+            <h3>Collaboration &amp; Governance</h3>
+            <ul>
+              <li><strong>Enable teams:</strong> Review PRs touching infra, Dockerfiles, and deploy manifests.</li>
+              <li><strong>Incident leadership:</strong> Coordinate triage, comms, and follow-up actions.</li>
+              <li><strong>Documentation:</strong> Maintain clear runbooks, architecture diagrams, and SLAs/SLOs.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Roadmap -->
+    <section id="roadmap">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Step-by-Step Path</div>
+          <h2>Interactive DevOps Roadmap</h2>
+          <p>Focus on building fundamentals and shipping small real projects before chasing every shiny tool. Check off topics below to save your progress locally in this browser.</p>
+        </div>
+
+        <div class="roadmap-panel">
+          <div class="progress-info">
+            <div class="progress-head">
+              <strong>Your Roadmap Progress</strong>
+              <span id="progress-label">0 / 24 completed (0%)</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <p class="roadmap-note">Estimated timelines (~4–8 weeks per phase) vary widely based on prior software/IT background and weekly practice hours.</p>
+          </div>
+          <button id="reset-progress" class="btn btn-secondary btn-sm" type="button">Reset Progress</button>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter roadmap phases">
+          <button class="filter-btn active" type="button" data-phase-filter="all">All Phases</button>
+          <button class="filter-btn" type="button" data-phase-filter="foundation">Foundations</button>
+          <button class="filter-btn" type="button" data-phase-filter="automation">Core Automation</button>
+          <button class="filter-btn" type="button" data-phase-filter="scale">Production Scale</button>
+          <button class="filter-btn" type="button" data-phase-filter="advanced">Observability &amp; Security</button>
+        </div>
+
+        <div class="timeline" id="roadmap-timeline">
+          <!-- Phase 1 -->
+          <article class="phase-card" data-phase-level="foundation">
+            <div class="phase-marker" aria-hidden="true">1</div>
+            <div class="phase-head">
+              <div class="phase-title-group">
+                <h3>Phase 1 — Linux, Networking &amp; Code Foundations</h3>
+                <p>Everything in DevOps sits on top of operating systems, networks, version control, and scripting.</p>
+              </div>
+              <div class="phase-meta">
+                <span class="badge badge-cyan">~4–6 weeks</span>
+                <span class="phase-count" data-count-for="phase1">0 / 4</span>
+              </div>
+            </div>
+            <div class="topics-grid" data-phase-id="phase1">
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p1-linux" />
+                <div>
+                  <strong>Linux Administration &amp; Shell</strong>
+                  <span>File permissions, users, systemd services, processes, logs, SSH, cron, and Bash basics.</span>
+                </div>
+              </label>
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p1-net" />
+                <div>
+                  <strong>Networking Fundamentals</strong>
+                  <span>IP/CIDR, subnets, DNS, TCP/UDP, HTTP/HTTPS, TLS certificates, reverse proxies, firewalls.</span>
+                </div>
+              </label>
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p1-git" />
+                <div>
+                  <strong>Git &amp; Collaboration Workflows</strong>
+                  <span>Branching, rebasing, pull requests, tagging, merge conflict resolution, and code reviews.</span>
+                </div>
+              </label>
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p1-script" />
+                <div>
+                  <strong>Scripting Language (Python or Bash)</strong>
+                  <span>Parse JSON/YAML, call REST APIs, automate backups, and handle exit codes cleanly.</span>
+                </div>
+              </label>
+            </div>
+            <div class="project-hint"><strong>Practice Project</strong>Provision an Ubuntu VM, configure SSH key login + UFW firewall, deploy a static site behind Nginx with TLS, and write a small log-cleanup script.</div>
+          </article>
+
+          <!-- Phase 2 -->
+          <article class="phase-card" data-phase-level="automation">
+            <div class="phase-marker" aria-hidden="true">2</div>
+            <div class="phase-head">
+              <div class="phase-title-group">
+                <h3>Phase 2 — Containers &amp; CI/CD Pipelines</h3>
+                <p>Package software consistently and automate every commit from lint and test to artifact publishing.</p>
+              </div>
+              <div class="phase-meta">
+                <span class="badge badge-violet">~4–6 weeks</span>
+                <span class="phase-count" data-count-for="phase2">0 / 4</span>
+              </div>
+            </div>
+            <div class="topics-grid" data-phase-id="phase2">
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p2-docker" />
+                <div>
+                  <strong>Docker &amp; Container Internals</strong>
+                  <span>Multi-stage Dockerfiles, image layers, volumes, bridge networks, Docker Compose, non-root users.</span>
+                </div>
+              </label>
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p2-ci" />
+                <div>
+                  <strong>CI/CD Fundamentals</strong>
+                  <span>Pick one primary tool (GitHub Actions, GitLab CI, or Jenkins) for builds, matrix jobs, and caching.</span>
+                </div>
+              </label>
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p2-artifacts" />
+                <div>
+                  <strong>Artifact &amp; Image Registries</strong>
+                  <span>Semantic versioning, immutable tags (SHA), retention policies, and private registries.</span>
+                </div>
+              </label>
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p2-deploy" />
+                <div>
+                  <strong>Deployment Strategies</strong>
+                  <span>Rolling updates, blue-green cutovers, canary releases, feature flags, and safe rollbacks.</span>
+                </div>
+              </label>
+            </div>
+            <div class="project-hint"><strong>Practice Project</strong>Containerize a web API + PostgreSQL stack with Compose, then create a CI/CD pipeline that tests, builds, tags, pushes the image, and deploys automatically.</div>
+          </article>
+
+          <!-- Phase 3 -->
+          <article class="phase-card" data-phase-level="automation">
+            <div class="phase-marker" aria-hidden="true">3</div>
+            <div class="phase-head">
+              <div class="phase-title-group">
+                <h3>Phase 3 — Cloud &amp; Infrastructure as Code</h3>
+                <p>Stop clicking around cloud consoles—declare, review, and version your entire environment in code.</p>
+              </div>
+              <div class="phase-meta">
+                <span class="badge badge-cyan">~6–8 weeks</span>
+                <span class="phase-count" data-count-for="phase3">0 / 4</span>
+              </div>
+            </div>
+            <div class="topics-grid" data-phase-id="phase3">
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p3-cloud" />
+                <div>
+                  <strong>One Major Cloud Provider Deeply</strong>
+                  <span>Start with AWS, Azure, or GCP: IAM, VPC, compute, object storage, managed databases, DNS/CDN.</span>
+                </div>
+              </label>
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p3-iac" />
+                <div>
+                  <strong>Infrastructure as Code (Terraform / OpenTofu)</strong>
+                  <span>Providers, variables, reusable modules, remote state locking, workspaces, drift detection.</span>
+                </div>
+              </label>
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p3-config" />
+                <div>
+                  <strong>Configuration Management (Ansible)</strong>
+                  <span>Agentless SSH automation, idempotent playbooks, roles, inventories, baseline hardening.</span>
+                </div>
+              </label>
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p3-db" />
+                <div>
+                  <strong>Database &amp; Storage Operations</strong>
+                  <span>Logical vs. physical backups, PITR, automated dumps, migrations, replication basics.</span>
+                </div>
+              </label>
+            </div>
+            <div class="project-hint"><strong>Practice Project</strong>Write Terraform modules for a VPC, S3 + CloudFront static site (or EC2 + RDS), and configure server baselines with an idempotent Ansible playbook.</div>
+          </article>
+
+          <!-- Phase 4 -->
+          <article class="phase-card" data-phase-level="scale">
+            <div class="phase-marker" aria-hidden="true">4</div>
+            <div class="phase-head">
+              <div class="phase-title-group">
+                <h3>Phase 4 — Container Orchestration &amp; GitOps</h3>
+                <p>Run resilient multi-service workloads with declarative scheduling, self-healing, and autoscaling.</p>
+              </div>
+              <div class="phase-meta">
+                <span class="badge badge-emerald">~6–8 weeks</span>
+                <span class="phase-count" data-count-for="phase4">0 / 4</span>
+              </div>
+            </div>
+            <div class="topics-grid" data-phase-id="phase4">
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p4-k8s-core" />
+                <div>
+                  <strong>Kubernetes Core Architecture</strong>
+                  <span>Control plane, nodes, Pods, Deployments, StatefulSets, Services, Ingress, ConfigMaps, Secrets.</span>
+                </div>
+              </label>
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p4-helm" />
+                <div>
+                  <strong>Packaging (Helm / Kustomize)</strong>
+                  <span>Templated manifests, per-environment overlays (dev/stage/prod), safe upgrades and rollbacks.</span>
+                </div>
+              </label>
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p4-scale" />
+                <div>
+                  <strong>Scheduling, Probes &amp; Autoscaling</strong>
+                  <span>Readiness/liveness probes, resource requests/limits, HPA, PDBs, taints and tolerations.</span>
+                </div>
+              </label>
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p4-gitops" />
+                <div>
+                  <strong>GitOps Continuous Delivery</strong>
+                  <span>Sync cluster state from Git using Argo CD or Flux; eliminate manual `kubectl apply` drift.</span>
+                </div>
+              </label>
+            </div>
+            <div class="project-hint"><strong>Practice Project</strong>Deploy a microservice app to kind/k3s or managed Kubernetes using Helm overlays, health probes, HPA, and Argo CD watching a Git repo.</div>
+          </article>
+
+          <!-- Phase 5 -->
+          <article class="phase-card" data-phase-level="advanced">
+            <div class="phase-marker" aria-hidden="true">5</div>
+            <div class="phase-head">
+              <div class="phase-title-group">
+                <h3>Phase 5 — Observability &amp; Site Reliability</h3>
+                <p>If you cannot see how a system behaves under real traffic, you are guessing during an outage.</p>
+              </div>
+              <div class="phase-meta">
+                <span class="badge badge-amber">~4–6 weeks</span>
+                <span class="phase-count" data-count-for="phase5">0 / 4</span>
+              </div>
+            </div>
+            <div class="topics-grid" data-phase-id="phase5">
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p5-metrics" />
+                <div>
+                  <strong>Metrics &amp; Dashboards</strong>
+                  <span>Prometheus scraping, PromQL basics, Grafana dashboards, Golden Signals (latency, traffic, errors, saturation).</span>
+                </div>
+              </label>
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p5-logs" />
+                <div>
+                  <strong>Centralized Logging &amp; Tracing</strong>
+                  <span>Structured JSON logs, Loki/OpenSearch/ELK aggregation, and distributed tracing with OpenTelemetry.</span>
+                </div>
+              </label>
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p5-slo" />
+                <div>
+                  <strong>SLIs, SLOs &amp; Alert Design</strong>
+                  <span>Alert on symptoms (user impact) rather than causes, track error budgets, minimize alert fatigue.</span>
+                </div>
+              </label>
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p5-ir" />
+                <div>
+                  <strong>Incident Response &amp; Postmortems</strong>
+                  <span>Clear escalation roles, status updates, runbooks, MTTR tracking, blameless root-cause reviews.</span>
+                </div>
+              </label>
+            </div>
+            <div class="project-hint"><strong>Practice Project</strong>Instrument your sample app with metrics + structured logs, build a Grafana dashboard for Golden Signals, and simulate a failure to test alerts and runbooks.</div>
+          </article>
+
+          <!-- Phase 6 -->
+          <article class="phase-card" data-phase-level="advanced">
+            <div class="phase-marker" aria-hidden="true">6</div>
+            <div class="phase-head">
+              <div class="phase-title-group">
+                <h3>Phase 6 — DevSecOps, DR &amp; FinOps</h3>
+                <p>Harden production systems, rehearse disaster recovery, and keep infrastructure cost-effective.</p>
+              </div>
+              <div class="phase-meta">
+                <span class="badge badge-rose">~4–6 weeks</span>
+                <span class="phase-count" data-count-for="phase6">0 / 4</span>
+              </div>
+            </div>
+            <div class="topics-grid" data-phase-id="phase6">
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p6-scan" />
+                <div>
+                  <strong>Supply-Chain &amp; App Scanning</strong>
+                  <span>SAST, dependency checks, secret scanning, container CVEs (Trivy), signed images, SBOMs.</span>
+                </div>
+              </label>
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p6-secrets" />
+                <div>
+                  <strong>Secrets &amp; Least-Privilege IAM</strong>
+                  <span>Short-lived credentials, OIDC federation in CI/CD, HashiCorp Vault or cloud secret managers.</span>
+                </div>
+              </label>
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p6-dr" />
+                <div>
+                  <strong>Disaster Recovery &amp; Backups</strong>
+                  <span>Define RPO/RTO targets, follow the 3-2-1 backup principle, and test actual restores regularly.</span>
+                </div>
+              </label>
+              <label class="topic-item">
+                <input type="checkbox" data-topic-id="p6-finops" />
+                <div>
+                  <strong>FinOps &amp; Resource Efficiency</strong>
+                  <span>Cost tagging, rightsizing instances/containers, storage lifecycle rules, spot/reserved capacity.</span>
+                </div>
+              </label>
+            </div>
+            <div class="project-hint"><strong>Practice Project</strong>Add Trivy + secret scanning + OIDC auth to your CI pipeline, automate encrypted off-site backups, and perform a full timed restore test into a clean environment.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toolchain Reference -->
+    <section id="toolchain">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Reference Map</div>
+          <h2>Common DevOps Toolchain</h2>
+          <p>You do not need to learn every tool listed here. Aim to master one strong option per category—concepts transfer easily between alternatives.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Widely Used Options</th>
+                <th>Primary Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cat-cell">OS &amp; Networking</td>
+                <td><code>Ubuntu</code><code>RHEL</code><code>Nginx</code><code>Envoy</code><code>WireGuard</code></td>
+                <td>Host servers, route traffic, terminate TLS, secure connectivity.</td>
+              </tr>
+              <tr>
+                <td class="cat-cell">Source Control &amp; CI/CD</td>
+                <td><code>Git</code><code>GitHub Actions</code><code>GitLab CI</code><code>Jenkins</code></td>
+                <td>Version code, automate builds, tests, scans, and release pipelines.</td>
+              </tr>
+              <tr>
+                <td class="cat-cell">Containers &amp; Orchestration</td>
+                <td><code>Docker</code><code>Podman</code><code>Kubernetes</code><code>Helm</code><code>Argo CD</code></td>
+                <td>Package portable runtimes, schedule workloads, automate rollouts.</td>
+              </tr>
+              <tr>
+                <td class="cat-cell">IaC &amp; Config Management</td>
+                <td><code>Terraform</code><code>OpenTofu</code><code>Pulumi</code><code>Ansible</code></td>
+                <td>Declare cloud resources and enforce consistent server state.</td>
+              </tr>
+              <tr>
+                <td class="cat-cell">Cloud Platforms</td>
+                <td><code>AWS</code><code>Azure</code><code>Google Cloud</code><code>Cloudflare</code></td>
+                <td>Managed compute, networks, IAM, databases, storage, and edge CDN.</td>
+              </tr>
+              <tr>
+                <td class="cat-cell">Observability</td>
+                <td><code>Prometheus</code><code>Grafana</code><code>Loki</code><code>OpenTelemetry</code></td>
+                <td>Collect metrics, logs, and distributed traces; trigger smart alerts.</td>
+              </tr>
+              <tr>
+                <td class="cat-cell">Security &amp; Secrets</td>
+                <td><code>Trivy</code><code>Vault</code><code>OPA</code><code>Falco</code><code>SonarQube</code></td>
+                <td>Scan code/images, manage secrets, enforce runtime &amp; IAM policies.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="habits-grid" aria-label="Practical engineering habits">
+          <article class="habit-card">
+            <h3>Depth over checklists</h3>
+            <p>Understanding Linux, DNS, and HTTP deeply saves far more time than memorizing twenty YAML schemas.</p>
+          </article>
+          <article class="habit-card">
+            <h3>Untested backups aren't backups</h3>
+            <p>Schedule automated restore drills and verify RPO/RTO assumptions before an actual failure tests them.</p>
+          </article>
+          <article class="habit-card">
+            <h3>Keep changes small</h3>
+            <p>Small pull requests and incremental rollouts make root causes obvious and rollbacks fast.</p>
+          </article>
+          <article class="habit-card">
+            <h3>Document for 3 AM</h3>
+            <p>Clear runbooks, diagrams, and meaningful alerts turn stressful incidents into solvable checklists.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>DevOps Atlas &bull; Single-file static site ready for Amazon S3 hosting (zero external dependencies).</span>
+      <a href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Theme toggle (dark by default)
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("theme-toggle");
+      const themeIcon = document.getElementById("theme-icon");
+      const sunSvg = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+      const moonSvg = '<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>';
+
+      function setTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        if (theme === "dark") {
+          themeIcon.innerHTML = sunSvg;
+          themeBtn.setAttribute("aria-label", "Switch to light mode");
+        } else {
+          themeIcon.innerHTML = moonSvg;
+          themeBtn.setAttribute("aria-label", "Switch to dark mode");
+        }
+      }
+
+      let storedTheme = null;
+      try { storedTheme = localStorage.getItem("devops_atlas_theme"); } catch (_) {}
+      setTheme(storedTheme === "light" ? "light" : "dark");
+
+      themeBtn.addEventListener("click", function () {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        setTheme(next);
+        try { localStorage.setItem("devops_atlas_theme", next); } catch (_) {}
+      });
+
+      // Mobile navigation menu
+      const menuBtn = document.getElementById("menu-toggle");
+      const navMenu = document.getElementById("nav-menu");
+      menuBtn.addEventListener("click", function () {
+        const open = navMenu.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(open));
+      });
+      navMenu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          navMenu.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // Hero interactive CI/CD pipeline simulator
+      const runBtn = document.getElementById("run-pipeline");
+      const pipeNodes = document.querySelectorAll("#pipeline-track .pipe-node");
+      const termLog = document.getElementById("terminal-log");
+      let activeTimers = [];
+
+      const pipelineSteps = [
+        { idx: 0, delay: 250, cmd: "$ git push origin main", out: "  [plan] PR #142 approved • checks required: 4", cls: "log-dim" },
+        { idx: 1, delay: 850, cmd: "$ docker build -t app:v2.4.1-a8f3c .", out: "  [build] multi-stage image cached & built (18s)", cls: "log-ok" },
+        { idx: 2, delay: 1450, cmd: "$ pytest --cov=app && npm run test:e2e", out: "  [test] 184 unit + 16 integration tests passed", cls: "log-ok" },
+        { idx: 3, delay: 2050, cmd: "$ trivy image --severity HIGH,CRITICAL app:v2.4.1", out: "  [scan] 0 critical vulnerabilities • SBOM signed", cls: "log-ok" },
+        { idx: 4, delay: 2650, cmd: "$ helm upgrade --install api ./chart --atomic", out: "  [deploy] canary 10% → 50% → 100% healthy", cls: "log-ok" },
+        { idx: 5, delay: 3250, cmd: "$ curl -s https://status.internal/health", out: "  [monitor] p95 latency 42ms • error rate 0.02% ✓", cls: "log-ok" }
+      ];
+
+      function appendLog(text, cls) {
+        const div = document.createElement("div");
+        div.className = "log-line " + (cls || "");
+        div.textContent = text;
+        termLog.appendChild(div);
+        termLog.scrollTop = termLog.scrollHeight;
+      }
+
+      function clearPipeline() {
+        activeTimers.forEach(clearTimeout);
+        activeTimers = [];
+        pipeNodes.forEach(function (n) { n.classList.remove("running", "done"); });
+        termLog.innerHTML = "";
+      }
+
+      function startPipeline(animate) {
+        clearPipeline();
+        if (!animate) {
+          pipeNodes.forEach(function (n) { n.classList.add("done"); });
+          pipelineSteps.forEach(function (s) {
+            appendLog(s.cmd, "log-prompt");
+            appendLog(s.out, s.cls);
+          });
+          appendLog("Pipeline complete — click Run Pipeline to replay.", "log-dim");
+          return;
+        }
+
+        runBtn.textContent = "↻ Replay";
+        appendLog("Starting CI/CD workflow on commit a8f3c9d...", "log-warn");
+
+        pipelineSteps.forEach(function (step, i) {
+          const tStart = setTimeout(function () {
+            pipeNodes[step.idx].classList.add("running");
+            appendLog(step.cmd, "log-prompt");
+          }, step.delay);
+
+          const tDone = setTimeout(function () {
+            pipeNodes[step.idx].classList.remove("running");
+            pipeNodes[step.idx].classList.add("done");
+            appendLog(step.out, step.cls);
+            if (i === pipelineSteps.length - 1) {
+              appendLog("✓ Release live • rollout verified.", "log-ok");
+            }
+          }, step.delay + 430);
+
+          activeTimers.push(tStart, tDone);
+        });
+      }
+
+      runBtn.addEventListener("click", function () { startPipeline(true); });
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      startPipeline(!reduceMotion);
+
+      // Interactive DevOps Lifecycle Explorer
+      const stages = [
+        {
+          id: "plan",
+          num: "01",
+          name: "Plan",
+          title: "Plan & Align",
+          desc: "Define user outcomes, break work into small deliverable slices, and surface reliability or security constraints before coding starts.",
+          practices: [
+            "Write concise technical specs and acceptance criteria.",
+            "Estimate reliability targets (availability, latency, RPO/RTO).",
+            "Maintain visible backlogs linking engineering tasks to incidents and debt."
+          ],
+          tools: ["Jira", "Linear", "GitHub Projects", "RFC Docs", "Miro"],
+          metrics: ["Lead Time", "Cycle Time", "Backlog Flow"]
+        },
+        {
+          id: "code",
+          num: "02",
+          name: "Code",
+          title: "Code & Review",
+          desc: "Store application code, infrastructure modules, pipeline definitions, and docs together in version control with peer review.",
+          practices: [
+            "Favor small, reviewable pull requests with clear commit history.",
+            "Lint code, check secrets pre-commit, and enforce branch protections.",
+            "Co-locate Dockerfiles, Helm charts, and runbooks near the service."
+          ],
+          tools: ["Git", "GitHub", "GitLab", "Bitbucket", "pre-commit"],
+          metrics: ["PR Review Time", "Change Size", "Code Coverage"]
+        },
+        {
+          id: "build",
+          num: "03",
+          name: "Build",
+          title: "Build & Package",
+          desc: "Compile source code and assemble deterministic, immutable artifacts so every environment runs the exact same bundle.",
+          practices: [
+            "Use multi-stage Docker builds and pin base image digests.",
+            "Cache dependencies carefully to keep feedback loops fast.",
+            "Tag artifacts with commit SHAs or semantic versions and sign images."
+          ],
+          tools: ["Docker", "BuildKit", "GitHub Actions", "Jenkins", "Harbor"],
+          metrics: ["Build Duration", "Cache Hit Rate", "Artifact Size"]
+        },
+        {
+          id: "test",
+          num: "04",
+          name: "Test",
+          title: "Automated Testing & Checks",
+          desc: "Catch functional regressions, misconfigurations, and dependency vulnerabilities early before changes reach staging or production.",
+          practices: [
+            "Combine fast unit tests with contract, integration, and smoke tests.",
+            "Run IaC validation (`terraform plan`), policy checks, and container scans.",
+            "Quarantine flaky tests so teams continue trusting pipeline signals."
+          ],
+          tools: ["pytest", "Jest", "Playwright", "Trivy", "k6"],
+          metrics: ["Pass Rate", "Flake Rate", "CVE Count"]
+        },
+        {
+          id: "release",
+          num: "05",
+          name: "Release",
+          title: "Release Governance",
+          desc: "Promote verified artifacts through environments with clear approval policies, changelogs, and instant rollback paths.",
+          practices: [
+            "Separate code deployment from feature release using feature flags.",
+            "Automate release notes, version bumps, and staging smoke tests.",
+            "Confirm backward-compatible database migrations before cutover."
+          ],
+          tools: ["GitOps / Argo CD", "Release Please", "LaunchDarkly", "Helm"],
+          metrics: ["Deployment Frequency", "Change Failure Rate"]
+        },
+        {
+          id: "deploy",
+          num: "06",
+          name: "Deploy",
+          title: "Progressive Deployment",
+          desc: "Roll out changes safely into live infrastructure with minimal downtime and automated health verification.",
+          practices: [
+            "Use rolling, blue-green, or canary strategies for production services.",
+            "Manage secrets securely at deploy time rather than baking into images.",
+            "Run automated rollback triggers when error rates or probes fail."
+          ],
+          tools: ["Kubernetes", "Argo Rollouts", "Terraform", "Ansible", "AWS ECS"],
+          metrics: ["Rollback Rate", "Deploy Duration", "Zero-Downtime %"]
+        },
+        {
+          id: "operate",
+          num: "07",
+          name: "Operate",
+          title: "Operate & Scale",
+          desc: "Keep live systems healthy, patched, backed up, and cost-efficient while automating recurring operational tasks.",
+          practices: [
+            "Set autoscaling thresholds, resource limits, and disruption budgets.",
+            "Automate host patching, certificate renewal, and backup verification.",
+            "Review cloud usage trends regularly to trim idle capacity."
+          ],
+          tools: ["AWS / Azure / GCP", "Cloudflare", "Vault", "pgBackRest"],
+          metrics: ["Utilization", "Cost / Request", "Backup Restore Time"]
+        },
+        {
+          id: "monitor",
+          num: "08",
+          name: "Monitor",
+          title: "Observe & Learn",
+          desc: "Collect telemetry across apps and infrastructure to detect anomalies quickly and feed lessons directly back into planning.",
+          practices: [
+            "Correlate metrics, structured logs, and distributed traces cleanly.",
+            "Alert on user-facing symptoms tied to SLO burn rates.",
+            "Run blameless postmortems and track concrete preventive actions."
+          ],
+          tools: ["Prometheus", "Grafana", "Loki", "OpenTelemetry", "Alertmanager"],
+          metrics: ["MTTR", "SLO Burn Rate", "P95 Latency"]
+        }
+      ];
+
+      const tabsEl = document.getElementById("stage-tabs");
+      const titleEl = document.getElementById("stage-title");
+      const descEl = document.getElementById("stage-desc");
+      const practicesEl = document.getElementById("stage-practices");
+      const toolsEl = document.getElementById("stage-tools");
+      const metricsEl = document.getElementById("stage-metrics");
+
+      function renderChips(container, items) {
+        container.innerHTML = "";
+        items.forEach(function (label) {
+          const span = document.createElement("span");
+          span.className = "chip";
+          span.textContent = label;
+          container.appendChild(span);
+        });
+      }
+
+      function selectStage(id) {
+        const stage = stages.find(function (s) { return s.id === id; }) || stages[0];
+        tabsEl.querySelectorAll(".stage-btn").forEach(function (btn) {
+          const isActive = btn.dataset.stageId === stage.id;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-selected", String(isActive));
+        });
+        titleEl.textContent = stage.num + " — " + stage.title;
+        descEl.textContent = stage.desc;
+        practicesEl.innerHTML = "";
+        stage.practices.forEach(function (text) {
+          const li = document.createElement("li");
+          li.textContent = text;
+          practicesEl.appendChild(li);
+        });
+        renderChips(toolsEl, stage.tools);
+        renderChips(metricsEl, stage.metrics);
+      }
+
+      stages.forEach(function (stage) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "stage-btn";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", "false");
+        btn.dataset.stageId = stage.id;
+
+        const num = document.createElement("span");
+        num.className = "stage-num";
+        num.textContent = stage.num;
+
+        const name = document.createElement("span");
+        name.className = "stage-name";
+        name.textContent = stage.name;
+
+        btn.appendChild(num);
+        btn.appendChild(name);
+        btn.addEventListener("click", function () { selectStage(stage.id); });
+        tabsEl.appendChild(btn);
+      });
+
+      selectStage("plan");
+
+      // Roles Filter
+      const roleButtons = document.querySelectorAll("[data-role-filter]");
+      const roleCards = document.querySelectorAll(".role-card");
+      roleButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = btn.getAttribute("data-role-filter");
+          roleButtons.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          roleCards.forEach(function (card) {
+            card.hidden = target !== "all" && card.getAttribute("data-role-cat") !== target;
+          });
+        });
+      });
+
+      // Roadmap Phase Filter
+      const phaseButtons = document.querySelectorAll("[data-phase-filter]");
+      const phaseCards = document.querySelectorAll(".phase-card");
+      phaseButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const target = btn.getAttribute("data-phase-filter");
+          phaseButtons.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          phaseCards.forEach(function (card) {
+            card.hidden = target !== "all" && card.getAttribute("data-phase-level") !== target;
+          });
+        });
+      });
+
+      // Roadmap Progress Tracker (persisted in localStorage)
+      const STORAGE_KEY = "devops_atlas_roadmap_v1";
+      const checkboxes = document.querySelectorAll('.topic-item input[type="checkbox"]');
+      const progressFill = document.getElementById("progress-fill");
+      const progressLabel = document.getElementById("progress-label");
+      const progressBarWrap = document.getElementById("progress-bar-wrap");
+      const resetBtn = document.getElementById("reset-progress");
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveProgress(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      let progressState = loadProgress();
+
+      function updateProgressUI() {
+        let doneTotal = 0;
+        const total = checkboxes.length;
+
+        checkboxes.forEach(function (cb) {
+          const id = cb.getAttribute("data-topic-id");
+          const isChecked = Boolean(progressState[id]);
+          cb.checked = isChecked;
+          cb.closest(".topic-item").classList.toggle("is-done", isChecked);
+          if (isChecked) doneTotal++;
+        });
+
+        document.querySelectorAll(".topics-grid[data-phase-id]").forEach(function (grid) {
+          const pid = grid.getAttribute("data-phase-id");
+          const items = grid.querySelectorAll('input[type="checkbox"]');
+          const done = grid.querySelectorAll('input[type="checkbox"]:checked').length;
+          const badge = document.querySelector('[data-count-for="' + pid + '"]');
+          if (badge) badge.textContent = done + " / " + items.length;
+          grid.closest(".phase-card").classList.toggle("phase-complete", done === items.length && items.length > 0);
+        });
+
+        const pct = total ? Math.round((doneTotal / total) * 100) : 0;
+        progressFill.style.width = pct + "%";
+        progressLabel.textContent = doneTotal + " / " + total + " completed (" + pct + "%)";
+        progressBarWrap.setAttribute("aria-valuenow", String(pct));
+      }
+
+      checkboxes.forEach(function (cb) {
+        cb.addEventListener("change", function () {
+          const id = cb.getAttribute("data-topic-id");
+          if (cb.checked) {
+            progressState[id] = true;
+          } else {
+            delete progressState[id];
+          }
+          saveProgress(progressState);
+          updateProgressUI();
+        });
+      });
+
+      let confirmResetTimer = null;
+      resetBtn.addEventListener("click", function () {
+        if (resetBtn.dataset.confirm !== "yes") {
+          resetBtn.dataset.confirm = "yes";
+          resetBtn.textContent = "Click again to reset";
+          confirmResetTimer = setTimeout(function () {
+            resetBtn.dataset.confirm = "";
+            resetBtn.textContent = "Reset Progress";
+          }, 3000);
+          return;
+        }
+        clearTimeout(confirmResetTimer);
+        resetBtn.dataset.confirm = "";
+        resetBtn.textContent = "Reset Progress";
+        progressState = {};
+        saveProgress(progressState);
+        updateProgressUI();
+      });
+
+      updateProgressUI();
+    })();
+  </script>
+</body>
+</html>

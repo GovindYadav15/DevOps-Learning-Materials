@@ -1,0 +1,4 @@
+region       = "us-east-1"
+endpoint_url = "http://192.168.88.10:4566"
+access_key   = "test"
+secret_key   = "test"

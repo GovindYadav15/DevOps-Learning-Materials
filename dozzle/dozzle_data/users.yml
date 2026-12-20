@@ -1,0 +1,14 @@
+users:
+    admin:
+        email: govind@gmail.com
+        name: admin
+        password: $2a$11$8xPPcixeN6212UPZ23pqT.d87ie./Lhd8jNQ3tjzW63UX.pyPLD3O
+        filter: ""
+        roles: ""
+    govind:
+        email: govind@gmail.com
+        name: Govind
+        password: $2a$11$EOZnTQgDVe.kNskS1hrCM.vuW8IHx4j/DOuCombpYIOfZqlnN1HVC
+        filter: ""
+        roles: ""
+  
